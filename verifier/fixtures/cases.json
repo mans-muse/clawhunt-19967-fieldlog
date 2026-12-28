@@ -1,0 +1,127 @@
+{
+ "secret_strings": [
+  "Check pump housing",
+  "fixture-alpha-7731"
+ ],
+ "migration_cases": [
+  {
+   "name": "done-and-ts",
+   "v1": {
+    "notes": [
+     {
+      "id": "fixture-alpha-7731",
+      "title": "Check pump housing",
+      "done": true,
+      "ts": 1700000000000
+     }
+    ]
+   },
+   "expected_v2_notes": [
+    {
+     "id": "fixture-alpha-7731",
+     "title": "Check pump housing",
+     "body": "",
+     "status": "done",
+     "createdAt": "2023-11-14T22:13:20.000Z",
+     "updatedAt": "2023-11-14T22:13:20.000Z",
+     "tags": []
+    }
+   ]
+  },
+  {
+   "name": "defaults-and-duplicate",
+   "v1": {
+    "notes": [
+     {
+      "id": "x"
+     },
+     {
+      "id": "x",
+      "done": false
+     }
+    ]
+   },
+   "expected_v2_notes": [
+    {
+     "id": "x",
+     "title": "Untitled",
+     "body": "",
+     "status": "open",
+     "createdAt": "1970-01-01T00:00:00.000Z",
+     "updatedAt": "1970-01-01T00:00:00.000Z",
+     "tags": []
+    },
+    {
+     "id": "x-2",
+     "title": "Untitled",
+     "body": "",
+     "status": "open",
+     "createdAt": "1970-01-01T00:00:00.000Z",
+     "updatedAt": "1970-01-01T00:00:00.000Z",
+     "tags": []
+    }
+   ]
+  }
+ ],
+ "sample_notes": [
+  {
+   "id": "b",
+   "title": "Pump room",
+   "body": "",
+   "status": "open",
+   "updatedAt": "2026-01-02T00:00:00.000Z",
+   "tags": []
+  },
+  {
+   "id": "a",
+   "title": "Valve",
+   "body": "",
+   "status": "done",
+   "updatedAt": "2026-01-03T00:00:00.000Z",
+   "tags": [
+    "PUMP"
+   ]
+  },
+  {
+   "id": "c",
+   "title": "Old",
+   "body": "pump history",
+   "status": "archived",
+   "updatedAt": "2026-01-04T00:00:00.000Z",
+   "tags": []
+  }
+ ],
+ "visible_cases": [
+  {
+   "name": "search-all-fields-sorted",
+   "query": "pump",
+   "expected_ids": [
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "name": "search-plus-filter",
+   "query": "pump",
+   "status": "open",
+   "expected_ids": [
+    "b"
+   ]
+  },
+  {
+   "name": "empty-query",
+   "query": "",
+   "expected_ids": [
+    "c",
+    "a",
+    "b"
+   ]
+  }
+ ],
+ "expected_stats": {
+  "open": 1,
+  "done": 1,
+  "archived": 1
+ }
+}
